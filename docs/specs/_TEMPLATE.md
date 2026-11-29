@@ -20,13 +20,12 @@ updated: 2026-06-20
 #                  queue:topic:<n> declarative (tier 2) — runtime-built, no
 #                                  reliable literal to scan;
 #                  format:<n>      declarative (tier 2) — a schema/contract a
-#                                  parser consumes (e.g. format:spec-frontmatter,
-#                                  owned by SP-SPEC-TEMPLATE).
+#                                  parser consumes (e.g. format:spec-frontmatter).
 # An artifact with no owner is "frontier": reported, never enforced — this is
 # how frozen legacy and ungoverned tables stay VISIBLE instead of silent.
 # `resources: []` is fine (say so) for a code-only component.
 owns:
-  code: []                            # [src/repoach/...] source paths
+  code: []                            # [backend/..., tools/...] source paths
   resources: []                       # [db:table:<name>, queue:topic:<name>]
 
 # --- Architecture edges: the source for the system-level dependency graph ---
@@ -38,13 +37,13 @@ owns:
 # cannot prove (runtime topics, raw SQL it can't parse) stay your responsibility
 # in ## Architecture Impact. Keep it honest — and the gate keeps you honest.
 depends_on: []                        # [other-spec-id, ...] components THIS one needs
-provides_to: []                       # AUTO-maintained by `ferova arch graph` (reverse edges); leave []
+provides_to: []                       # reverse edges, derived by `repoach arch graph`; leave []
 
 constraints: {}                       # numeric constraints specific to your domain (optional)
 ---
 
 <!--
-HOW TO FILL THIS TEMPLATE (SP-SPEC-TEMPLATE, 2026-06-20)
+HOW TO FILL THIS TEMPLATE
 - `id` IS the SP-ID (e.g. SP-ARCH-GRAPH) — the SAME identifier used in the
   filename `<date>_<SP-ID>_<slug>.md`, the feature branch, and every other
   spec's `depends_on`. One identifier, no aliasing, no drift.
@@ -132,11 +131,11 @@ flowchart TD
 ```
 
 ## Acceptance Criteria
-<!-- These map to SP-SPEC-GATE's coverage fact. Each should be testable.
+<!-- These map to the repoach gate's coverage fact. Each should be testable.
 Without a committed plan, the gate grades the selectors named here, in
 backticks, in any of three forms: `pytest -q tests/x.py::test_y`,
 `tests/x.py::test_y`, or a test file `tests/x.py`. Name at least one per
-criterion that a test can check (SP-SPEC-TEMPLATE 0.2). -->
+criterion that a test can check. -->
 
 - [ ] AC1: <verifiable condition, ideally translatable into a test>
 - [ ] AC2: ...

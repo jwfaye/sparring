@@ -63,8 +63,9 @@ jobs:
           path: coverage.xml
           if-no-files-found: error
 
-  # The one check branch protection and repoach require. It fails when any
-  # leg of the matrix failed, was cancelled or was skipped.
+  # The check that summarizes the Python matrix, required with js and e2e by
+  # branch protection and repoach. It fails when any leg of the matrix failed,
+  # was cancelled or was skipped.
   test:
     needs: unit
     if: always()

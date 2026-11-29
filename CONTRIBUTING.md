@@ -10,8 +10,8 @@ unit test, JavaScript lint and browser test commands. Run them from the project 
 - Branch from an up-to-date `main`, named `<type>/<slug>` (for example `feat/worker-interrupt`,
   `docs/release-process`).
 - Commit header `type(scope): summary`, 72 characters at most, in English, imperative mood. Types in use: `feat`,
-  `fix`, `perf`, `refactor`, `docs`, `test`, `build`, `ci`, `chore`, `style`, `security`, `revert`. The body says
-  why, and ends with `Spec: <SP-ID>`.
+  `fix`, `perf`, `refactor`, `docs`, `test`, `build`, `ci`, `chore`, `style`, `revert`. A security fix is
+  `fix(security)`. The body says why, and ends with `Spec: <SP-ID>`.
 - Everything written into the repository is in American English, without emojis, end-of-line comments, `noqa`
   markers, attribution or `Co-authored-by` lines.
 - The pull request title is the commit header; the body summarizes the change and carries `Spec: <SP-ID>`. Pull
