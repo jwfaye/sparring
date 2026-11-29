@@ -107,7 +107,7 @@ kind = "claude_code"
 
 [auto_merge]
 # Check names the merge waits on. Default: the CI workflow's job names.
-required_checks = ["test"]
+required_checks = ["test", "js", "e2e"]
 # Workflows whose completion re-arms the merge.
 rearm_workflows = ["CI"]
 # Seconds an owner-event burst is coalesced into before a review starts.
